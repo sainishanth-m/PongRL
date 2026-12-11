@@ -30,12 +30,16 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-[#FBFBFC] text-slate-900 font-sans selection:bg-slate-900 selection:text-white">
-        <Navbar />
-        <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          {children}
-        </main>
-        <Footer />
+      <body className="min-h-full text-[#1e1b4b] font-sans selection:bg-[#ff7355] selection:text-white">
+        <div className="mx-auto max-w-[1440px] p-3 sm:p-5 lg:p-6 flex flex-col lg:flex-row gap-5 lg:gap-6 min-h-screen">
+          <Navbar />
+          <div className="flex-1 min-w-0 clay-shell flex flex-col overflow-hidden">
+            <main className="flex-1 w-full p-5 sm:p-7 lg:p-8">
+              {children}
+            </main>
+            <Footer />
+          </div>
+        </div>
       </body>
     </html>
   );

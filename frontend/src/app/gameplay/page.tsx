@@ -287,23 +287,27 @@ export default function GameplayPage() {
   return (
     <div className="space-y-8 animate-in fade-in duration-300">
       {/* Page Header */}
-      <div className="border-b border-slate-200/80 pb-6">
-        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
+      <div className="pb-2">
+        <div className="clay-pill-mint inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold mb-3">
+          <Gamepad2 className="h-3.5 w-3.5 text-emerald-700" />
+          <span>60 FPS Interactive Evaluation Court</span>
+        </div>
+        <h1 className="text-3xl font-extrabold tracking-tight text-[#1e1b4b]">
           Live Pong Gameplay & Evaluation
         </h1>
-        <p className="mt-2 text-sm text-slate-600 max-w-3xl leading-relaxed">
+        <p className="mt-2 text-sm text-[#1e1b4b]/65 max-w-3xl leading-relaxed">
           Demonstrate the autonomous capabilities of the trained PyTorch Reinforcement Learning agent.
           Play 1-on-1 directly against the model, inspect autonomous Atari CPU matches, or browse the 6,000-episode training evolution.
         </p>
 
         {/* Tab Switcher */}
-        <div className="mt-6 flex flex-wrap items-center gap-2 border-b border-slate-200/80 -mb-[1px]">
+        <div className="mt-6 flex flex-wrap items-center gap-2.5">
           <button
             onClick={() => setActiveTab("human")}
-            className={`flex items-center gap-2 px-4 py-2.5 text-xs font-semibold border-b-2 transition-all ${
+            className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold transition-all ${
               activeTab === "human"
-                ? "border-slate-900 text-slate-900 bg-white"
-                : "border-transparent text-slate-500 hover:text-slate-800"
+                ? "clay-btn-coral text-white"
+                : "clay-btn-white text-[#1e1b4b]"
             }`}
           >
             <Gamepad2 className="h-4 w-4" />
@@ -311,10 +315,10 @@ export default function GameplayPage() {
           </button>
           <button
             onClick={() => setActiveTab("atari")}
-            className={`flex items-center gap-2 px-4 py-2.5 text-xs font-semibold border-b-2 transition-all ${
+            className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold transition-all ${
               activeTab === "atari"
-                ? "border-slate-900 text-slate-900 bg-white"
-                : "border-transparent text-slate-500 hover:text-slate-800"
+                ? "clay-btn-coral text-white"
+                : "clay-btn-white text-[#1e1b4b]"
             }`}
           >
             <Cpu className="h-4 w-4" />
@@ -322,10 +326,10 @@ export default function GameplayPage() {
           </button>
           <button
             onClick={() => setActiveTab("archive")}
-            className={`flex items-center gap-2 px-4 py-2.5 text-xs font-semibold border-b-2 transition-all ${
+            className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold transition-all ${
               activeTab === "archive"
-                ? "border-slate-900 text-slate-900 bg-white"
-                : "border-transparent text-slate-500 hover:text-slate-800"
+                ? "clay-btn-coral text-white"
+                : "clay-btn-white text-[#1e1b4b]"
             }`}
           >
             <Activity className="h-4 w-4" />

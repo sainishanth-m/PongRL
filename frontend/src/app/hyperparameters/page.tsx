@@ -72,15 +72,15 @@ export default function HyperparametersPage() {
   return (
     <div className="space-y-10 max-w-6xl mx-auto">
       {/* Header */}
-      <div className="border-b border-slate-200 pb-6">
-        <div className="inline-flex items-center gap-2 px-3 py-1 bg-slate-100 text-slate-700 rounded-full text-xs font-semibold mb-3">
-          <Sliders className="w-3.5 h-3.5 text-blue-600" />
+      <div className="pb-2">
+        <div className="clay-pill-lavender inline-flex items-center gap-2 px-3 py-1 text-xs font-bold mb-3">
+          <Sliders className="w-3.5 h-3.5 text-indigo-700" />
           <span>Empirical Parameterization</span>
         </div>
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+        <h1 className="text-3xl font-extrabold tracking-tight text-[#1e1b4b]">
           Hyperparameter Configuration
         </h1>
-        <p className="text-slate-500 mt-2 text-base max-w-3xl">
+        <p className="text-[#1e1b4b]/65 mt-2 text-sm sm:text-base max-w-3xl">
           Complete parameter inventory extracted from the actual YAML configuration files across
           environment preprocessors, REINFORCE policy gradients, DQN value approximations, and PPO rollouts.
         </p>
@@ -88,27 +88,27 @@ export default function HyperparametersPage() {
         {/* Search & Actions Bar */}
         <div className="flex flex-col sm:flex-row gap-4 mt-6 items-stretch sm:items-center justify-between">
           <div className="relative flex-1 max-w-md">
-            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-indigo-400" />
             <input
               type="text"
               placeholder="Search parameters by key, label, or rationale..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all bg-white"
+              className="w-full pl-10 pr-4 py-2.5 clay-white text-xs font-semibold text-[#1e1b4b] focus:outline-none"
             />
           </div>
 
-          <div className="flex gap-2">
+          <div className="flex gap-2.5">
             <button
               onClick={handleCopyYaml}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors shadow-2xs"
+              className="clay-btn-white inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-bold"
             >
-              {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5 text-slate-500" />}
+              {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5 text-indigo-600" />}
               <span>{copied ? "Copied" : "Copy YAML"}</span>
             </button>
             <button
               onClick={handleDownloadYaml}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium bg-blue-600 text-white hover:bg-blue-700 transition-colors shadow-2xs"
+              className="clay-btn-coral inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-bold"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download .yaml</span>
@@ -124,10 +124,10 @@ export default function HyperparametersPage() {
               <button
                 key={group}
                 onClick={() => setSelectedGroup(group)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-all ${
+                className={`px-3.5 py-1.5 text-xs font-bold transition-all ${
                   isSelected
-                    ? "bg-slate-900 border-slate-900 text-white shadow-2xs"
-                    : "bg-white border-slate-200 text-slate-600 hover:border-slate-300 hover:text-slate-900"
+                    ? "clay-btn-coral text-white"
+                    : "clay-btn-white text-[#1e1b4b]"
                 }`}
               >
                 {group}
@@ -144,17 +144,20 @@ export default function HyperparametersPage() {
             <p className="text-sm text-slate-500">No parameters found matching &quot;{searchQuery}&quot;.</p>
           </div>
         ) : (
-          filteredGroups.map((group, gIdx) => (
-            <div key={gIdx} className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs">
+          filteredGroups.map((group, gIdx) => {
+            const groupStyles = ["clay-lavender", "clay-mint", "clay-peach", "clay-sky"];
+            const groupClass = groupStyles[gIdx % groupStyles.length];
+            return (
+            <div key={gIdx} className={`${groupClass} p-6`}>
               <div className="mb-4">
-                <h2 className="text-base font-semibold text-slate-900">{group.name}</h2>
-                <p className="text-xs text-slate-500 mt-0.5">{group.description}</p>
+                <h2 className="text-base font-extrabold text-[#1e1b4b]">{group.name}</h2>
+                <p className="text-xs text-[#1e1b4b]/65 mt-0.5">{group.description}</p>
               </div>
 
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto bg-white/65 rounded-2xl p-2 border border-white/80">
                 <table className="w-full text-left text-sm border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase">
+                    <tr className="border-b border-indigo-200/50 text-xs font-bold text-[#1e1b4b]/70 uppercase">
                       <th className="py-2.5 px-4">Parameter Key</th>
                       <th className="py-2.5 px-4">Display Label</th>
                       <th className="py-2.5 px-4">Value</th>
@@ -162,24 +165,24 @@ export default function HyperparametersPage() {
                       <th className="py-2.5 px-4">Description & Empirical Rationale</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 text-slate-700">
+                  <tbody className="divide-y divide-indigo-100/60 text-[#1e1b4b]">
                     {group.params.map((param, pIdx) => (
-                      <tr key={pIdx} className="hover:bg-slate-50/70 transition-colors">
-                        <td className="py-3 px-4 font-mono text-xs font-semibold text-slate-900">
+                      <tr key={pIdx} className="hover:bg-white/60 transition-colors">
+                        <td className="py-3 px-4 font-mono text-xs font-bold text-[#1e1b4b]">
                           {param.key}
                         </td>
-                        <td className="py-3 px-4 text-xs font-medium text-slate-800">
+                        <td className="py-3 px-4 text-xs font-semibold text-[#1e1b4b]">
                           {param.label}
                         </td>
-                        <td className="py-3 px-4 font-mono text-xs text-blue-600 font-bold">
+                        <td className="py-3 px-4 font-mono text-xs text-indigo-700 font-extrabold">
                           {String(param.value)}
                         </td>
                         <td className="py-3 px-4">
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-600">
+                          <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-white/80 text-[#1e1b4b] font-bold">
                             {param.type}
                           </span>
                         </td>
-                        <td className="py-3 px-4 text-xs text-slate-600 max-w-md leading-relaxed">
+                        <td className="py-3 px-4 text-xs text-[#1e1b4b]/75 max-w-md leading-relaxed">
                           {param.desc}
                         </td>
                       </tr>
@@ -188,7 +191,8 @@ export default function HyperparametersPage() {
                 </table>
               </div>
             </div>
-          ))
+            );
+          })
         )}
       </div>
 

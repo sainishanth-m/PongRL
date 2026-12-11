@@ -38,16 +38,16 @@ export default function AnalyticsPage() {
   return (
     <div className="space-y-8 animate-in fade-in duration-300">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200/80 pb-6">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-2">
         <div>
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-slate-700 shadow-xs mb-2">
-            <Activity className="h-3.5 w-3.5 text-blue-600" />
+          <div className="clay-pill-lavender inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-bold mb-2">
+            <Activity className="h-3.5 w-3.5 text-indigo-700" />
             Serialized Empirical Experiments
           </div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
+          <h1 className="text-3xl font-extrabold tracking-tight text-[#1e1b4b]">
             Training Analytics & Empirical Convergence
           </h1>
-          <p className="mt-2 text-sm text-slate-600 max-w-2xl leading-relaxed">
+          <p className="mt-2 text-sm text-[#1e1b4b]/65 max-w-2xl leading-relaxed">
             Real serialized episode-by-episode training telemetry recorded from 6,001 Atari matches in <code>ALE/Pong-v5</code>.
             Zero simulated or randomly generated curves.
           </p>
@@ -55,11 +55,11 @@ export default function AnalyticsPage() {
 
         {/* Experiment Log Selector */}
         <div className="flex items-center gap-2">
-          <FileText className="h-4 w-4 text-slate-500" />
+          <FileText className="h-4 w-4 text-indigo-600" />
           <select
             value={selectedExperiment}
             onChange={(e) => setSelectedExperiment(e.target.value)}
-            className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 shadow-xs focus:outline-none"
+            className="clay-btn-white px-4 py-2.5 text-xs font-bold text-[#1e1b4b] focus:outline-none cursor-pointer"
           >
             <option value="reinforce-6000ep">Log: ControlRRLR1e-3.txt (REINFORCE 6,001 Ep)</option>
             <option value="dqn-benchmark">Log: runs/dqn/metrics.json (Double DQN Benchmark)</option>
@@ -71,6 +71,7 @@ export default function AnalyticsPage() {
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <MetricCard
+          variant="lavender"
           label="Total Logged Episodes"
           value={TRAINING_METRICS_SUMMARY.totalEpisodes.toLocaleString()}
           change="Full Convergence"
@@ -79,6 +80,7 @@ export default function AnalyticsPage() {
           icon={Clock}
         />
         <MetricCard
+          variant="mint"
           label="Peak Moving Reward"
           value={TRAINING_METRICS_SUMMARY.bestReward.toFixed(2)}
           change="+18.53 above baseline"
@@ -87,6 +89,7 @@ export default function AnalyticsPage() {
           icon={TrendingUp}
         />
         <MetricCard
+          variant="peach"
           label="Initial Exploration Baseline"
           value={TRAINING_METRICS_SUMMARY.initialReward.toFixed(2)}
           change="Random Floor"
@@ -95,6 +98,7 @@ export default function AnalyticsPage() {
           icon={Activity}
         />
         <MetricCard
+          variant="sky"
           label="Return Variance Reduction"
           value="-65.6%"
           change="Policy Stabilized"
@@ -105,64 +109,68 @@ export default function AnalyticsPage() {
       </div>
 
       {/* Main Interactive Recharts Chart */}
-      <div className="card-minimal p-6 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+      <div className="clay-lavender p-6 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2">
           <div>
-            <h2 className="text-base font-bold text-slate-900 tracking-tight">
+            <h2 className="text-base font-extrabold text-[#1e1b4b] tracking-tight">
               6,001-Episode Empirical Reward Convergence Curve
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Source: <code className="bg-slate-100 px-1 py-0.5 rounded font-mono text-[11px]">{TRAINING_METRICS_SUMMARY.logSource}</code>
+            <p className="text-xs text-[#1e1b4b]/65 mt-0.5">
+              Source: <code className="bg-white/70 px-1.5 py-0.5 rounded-md font-mono text-[11px]">{TRAINING_METRICS_SUMMARY.logSource}</code>
             </p>
           </div>
 
           {/* Series Toggles */}
-          <div className="flex items-center gap-3 text-xs">
-            <label className="flex items-center gap-1.5 cursor-pointer text-slate-700">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <label className="clay-btn-white px-3 py-1.5 flex items-center gap-1.5 cursor-pointer text-[#1e1b4b]">
               <input
                 type="checkbox"
                 checked={showMa50}
                 onChange={(e) => setShowMa50(e.target.checked)}
-                className="rounded border-slate-300 text-emerald-600 focus:ring-0"
+                className="rounded border-indigo-300 text-[#6d28d9] focus:ring-0"
               />
-              <span className="font-medium">50-Ep Moving Avg</span>
+              <span className="font-bold">50-Ep Moving Avg</span>
             </label>
-            <label className="flex items-center gap-1.5 cursor-pointer text-slate-700">
+            <label className="clay-btn-white px-3 py-1.5 flex items-center gap-1.5 cursor-pointer text-[#1e1b4b]">
               <input
                 type="checkbox"
                 checked={showMa100}
                 onChange={(e) => setShowMa100(e.target.checked)}
-                className="rounded border-slate-300 text-blue-600 focus:ring-0"
+                className="rounded border-indigo-300 text-[#ff7355] focus:ring-0"
               />
-              <span className="font-medium">100-Ep Trend</span>
+              <span className="font-bold">100-Ep Trend</span>
             </label>
-            <label className="flex items-center gap-1.5 cursor-pointer text-slate-700">
+            <label className="clay-btn-white px-3 py-1.5 flex items-center gap-1.5 cursor-pointer text-[#1e1b4b]">
               <input
                 type="checkbox"
                 checked={showRaw}
                 onChange={(e) => setShowRaw(e.target.checked)}
-                className="rounded border-slate-300 text-slate-400 focus:ring-0"
+                className="rounded border-indigo-300 text-slate-400 focus:ring-0"
               />
-              <span className="font-medium">Raw Reward</span>
+              <span className="font-bold">Raw Reward</span>
             </label>
           </div>
         </div>
 
         {/* Recharts Canvas */}
-        <div className="h-80 w-full pt-2">
+        <div className="h-80 w-full bg-white/55 rounded-2xl p-4 border border-white/75">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={REAL_TRAINING_POINTS} margin={{ top: 15, right: 15, left: -15, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
-              <XAxis dataKey="episode" tick={{ fontSize: 11, fill: '#64748b' }} stroke="#e2e8f0" />
-              <YAxis domain={[-21, 0]} tick={{ fontSize: 11, fill: '#64748b' }} stroke="#e2e8f0" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#e9d5ff" vertical={false} />
+              <XAxis dataKey="episode" tick={{ fontSize: 11, fill: '#4c1d95' }} axisLine={false} tickLine={false} />
+              <YAxis domain={[-21, 0]} tick={{ fontSize: 11, fill: '#4c1d95' }} axisLine={false} tickLine={false} />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: '#ffffff',
-                  border: '1px solid #e2e8f0',
-                  borderRadius: '10px',
+                  backgroundColor: '#ff7355',
+                  color: '#ffffff',
+                  border: 'none',
+                  borderRadius: '14px',
                   fontSize: '11.5px',
-                  boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)'
+                  fontWeight: 700,
+                  boxShadow: '0 8px 18px rgba(255, 115, 85, 0.35)'
                 }}
+                itemStyle={{ color: '#ffffff' }}
+                labelStyle={{ color: '#ffe4dc' }}
                 formatter={(value: any, name: any) => {
                   const names: Record<string, string> = {
                     reward: "Raw Episode Reward",
@@ -177,8 +185,8 @@ export default function AnalyticsPage() {
                 <Line
                   type="monotone"
                   dataKey="reward"
-                  stroke="#cbd5e1"
-                  strokeWidth={1}
+                  stroke="#c4b5fd"
+                  strokeWidth={1.2}
                   dot={false}
                   name="reward"
                 />
@@ -187,8 +195,8 @@ export default function AnalyticsPage() {
                 <Line
                   type="monotone"
                   dataKey="ma50"
-                  stroke="#10b981"
-                  strokeWidth={2}
+                  stroke="#6d28d9"
+                  strokeWidth={2.5}
                   dot={false}
                   name="ma50"
                 />
@@ -197,7 +205,7 @@ export default function AnalyticsPage() {
                 <Line
                   type="monotone"
                   dataKey="ma100"
-                  stroke="#2563eb"
+                  stroke="#ff7355"
                   strokeWidth={2.5}
                   dot={false}
                   name="ma100"
@@ -208,44 +216,44 @@ export default function AnalyticsPage() {
         </div>
 
         {/* Milestone Callouts */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-100 text-xs">
-          <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
-            <span className="text-slate-500 block text-[10px] uppercase font-bold">Phase 1: Exploration</span>
-            <span className="font-bold text-slate-800 text-sm mt-0.5 block">-20.00 Reward</span>
-            <p className="text-[11px] text-slate-500 mt-1">Episodes 0–1500: Undirected random exploration floor.</p>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 text-xs">
+          <div className="p-3.5 bg-white/65 rounded-2xl border border-white/80">
+            <span className="text-[#1e1b4b]/60 block text-[10px] uppercase font-bold">Phase 1: Exploration</span>
+            <span className="font-extrabold text-[#1e1b4b] text-sm mt-0.5 block">-20.00 Reward</span>
+            <p className="text-[11px] text-[#1e1b4b]/65 mt-1">Episodes 0–1500: Undirected random exploration floor.</p>
           </div>
-          <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
-            <span className="text-slate-500 block text-[10px] uppercase font-bold">Phase 2: Stabilization</span>
-            <span className="font-bold text-slate-800 text-sm mt-0.5 block">-16.50 Reward</span>
-            <p className="text-[11px] text-slate-500 mt-1">Episodes 1500–3000: Contact learning and tracking emerges.</p>
+          <div className="p-3.5 bg-white/65 rounded-2xl border border-white/80">
+            <span className="text-[#1e1b4b]/60 block text-[10px] uppercase font-bold">Phase 2: Stabilization</span>
+            <span className="font-extrabold text-[#1e1b4b] text-sm mt-0.5 block">-16.50 Reward</span>
+            <p className="text-[11px] text-[#1e1b4b]/65 mt-1">Episodes 1500–3000: Contact learning and tracking emerges.</p>
           </div>
-          <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
-            <span className="text-slate-500 block text-[10px] uppercase font-bold">Phase 3: Inflection</span>
-            <span className="font-bold text-slate-800 text-sm mt-0.5 block">-11.20 Reward</span>
-            <p className="text-[11px] text-slate-500 mt-1">Episodes 3000–4500: Rapid policy gradient improvement.</p>
+          <div className="p-3.5 bg-white/65 rounded-2xl border border-white/80">
+            <span className="text-[#1e1b4b]/60 block text-[10px] uppercase font-bold">Phase 3: Inflection</span>
+            <span className="font-extrabold text-[#1e1b4b] text-sm mt-0.5 block">-11.20 Reward</span>
+            <p className="text-[11px] text-[#1e1b4b]/65 mt-1">Episodes 3000–4500: Rapid policy gradient improvement.</p>
           </div>
-          <div className="p-3 bg-emerald-50/60 rounded-xl border border-emerald-100">
-            <span className="text-emerald-700 block text-[10px] uppercase font-bold">Phase 4: Asymptotic Master</span>
-            <span className="font-bold text-emerald-800 text-sm mt-0.5 block">-1.47 Peak Reward</span>
-            <p className="text-[11px] text-emerald-700 mt-1">Episodes 4500–6001: 48.8% win rate vs Atari CPU.</p>
+          <div className="clay-mint p-3.5 rounded-2xl">
+            <span className="text-emerald-900 block text-[10px] uppercase font-bold">Phase 4: Asymptotic Master</span>
+            <span className="font-extrabold text-emerald-950 text-sm mt-0.5 block">-1.47 Peak Reward</span>
+            <p className="text-[11px] text-emerald-900/80 mt-1">Episodes 4500–6001: 48.8% win rate vs Atari CPU.</p>
           </div>
         </div>
       </div>
 
       {/* Quartile Variance Progression Table & Bar Breakdown */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Quartile Cards */}
-        <div className="lg:col-span-7 card-minimal p-6 space-y-4">
-          <div className="border-b border-slate-100 pb-3">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-900">
+        <div className="lg:col-span-7 clay-peach p-6 space-y-4">
+          <div className="pb-1">
+            <h3 className="text-sm font-extrabold uppercase tracking-wider text-[#1e1b4b]">
               Training Quartile Statistical Breakdown
             </h3>
-            <p className="text-xs text-slate-500 mt-0.5">Variance and interquartile distribution across 4 training phases</p>
+            <p className="text-xs text-[#1e1b4b]/65 mt-0.5">Variance and interquartile distribution across 4 training phases</p>
           </div>
 
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto bg-white/60 rounded-2xl p-2 border border-white/80">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200/80">
+              <thead className="text-[#1e1b4b]/70 font-bold border-b border-orange-200/50">
                 <tr>
                   <th className="py-2.5 px-3">Quartile</th>
                   <th className="py-2.5 px-3">Training Phase</th>
@@ -254,14 +262,14 @@ export default function AnalyticsPage() {
                   <th className="py-2.5 px-3">Median</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-slate-700 font-medium">
+              <tbody className="divide-y divide-orange-100/60 text-[#1e1b4b] font-medium">
                 {quartiles.map((q) => (
-                  <tr key={q.name} className="hover:bg-slate-50/50">
-                    <td className="py-2.5 px-3 font-semibold text-slate-900">{q.name}</td>
-                    <td className="py-2.5 px-3 text-slate-500">{q.phase}</td>
+                  <tr key={q.name} className="hover:bg-white/60 transition-colors">
+                    <td className="py-2.5 px-3 font-bold text-[#1e1b4b]">{q.name}</td>
+                    <td className="py-2.5 px-3 text-[#1e1b4b]/65">{q.phase}</td>
                     <td className="py-2.5 px-3 font-mono">{q.mean}</td>
                     <td className="py-2.5 px-3 font-mono">±{q.std}</td>
-                    <td className="py-2.5 px-3 font-mono font-bold text-slate-900">{q.median}</td>
+                    <td className="py-2.5 px-3 font-mono font-extrabold text-[#9a3412]">{q.median}</td>
                   </tr>
                 ))}
               </tbody>
@@ -270,30 +278,33 @@ export default function AnalyticsPage() {
         </div>
 
         {/* Quartile Mean Bar Chart */}
-        <div className="lg:col-span-5 card-minimal p-6 space-y-3">
-          <div className="border-b border-slate-100 pb-3">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-900">
+        <div className="lg:col-span-5 clay-mint p-6 space-y-3">
+          <div className="pb-1">
+            <h3 className="text-sm font-extrabold uppercase tracking-wider text-[#1e1b4b]">
               Quartile Median Shift
             </h3>
-            <p className="text-xs text-slate-500 mt-0.5">Monotonic upward progression from -19.50 to -2.80</p>
+            <p className="text-xs text-[#1e1b4b]/65 mt-0.5">Monotonic upward progression from -19.50 to -2.80</p>
           </div>
 
-          <div className="h-56 w-full pt-1">
+          <div className="h-56 w-full bg-white/55 rounded-2xl p-3 border border-white/75">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={quartiles} margin={{ top: 10, right: 10, left: -25, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
-                <XAxis dataKey="name" tick={{ fontSize: 10, fill: '#64748b' }} stroke="#e2e8f0" />
-                <YAxis domain={[-21, 0]} tick={{ fontSize: 10, fill: '#64748b' }} stroke="#e2e8f0" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#bbf7d0" vertical={false} />
+                <XAxis dataKey="name" tick={{ fontSize: 10, fill: '#064e3b' }} axisLine={false} tickLine={false} />
+                <YAxis domain={[-21, 0]} tick={{ fontSize: 10, fill: '#064e3b' }} axisLine={false} tickLine={false} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#ffffff',
-                    border: '1px solid #e2e8f0',
-                    borderRadius: '8px',
+                    backgroundColor: '#ff7355',
+                    color: '#ffffff',
+                    border: 'none',
+                    borderRadius: '12px',
                     fontSize: '11px',
+                    fontWeight: 700,
                   }}
+                  itemStyle={{ color: '#ffffff' }}
                   formatter={(val: any) => [`${val} Reward`, 'Median']}
                 />
-                <Bar dataKey="median" fill="#2563eb" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="median" fill="#10b981" radius={[10, 10, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

@@ -3,27 +3,29 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { 
-  Gamepad2, 
-  BarChart3, 
-  Layers, 
-  GitCompare, 
-  FileText, 
-  BookOpen, 
-  Menu, 
+import {
+  LayoutGrid,
+  Gamepad2,
+  BarChart3,
+  GitCompare,
+  Layers,
+  Sliders,
+  BookOpen,
+  Info,
+  Menu,
   X,
-  ArrowRight,
-  Sparkles
+  Cpu,
 } from "lucide-react";
 
 const NAV_ITEMS = [
-  { href: "/", label: "Overview" },
-  { href: "/gameplay", label: "Play Arena" },
-  { href: "/docs", label: "Docs" },
-  { href: "/analytics", label: "Analytics" },
-  { href: "/comparison", label: "Comparison" },
-  { href: "/architecture", label: "Architecture" },
-  { href: "/info", label: "FAQ / Viva" },
+  { href: "/", label: "Overview", icon: LayoutGrid },
+  { href: "/gameplay", label: "Live Gameplay", icon: Gamepad2 },
+  { href: "/analytics", label: "Analytics", icon: BarChart3 },
+  { href: "/comparison", label: "Comparison", icon: GitCompare },
+  { href: "/architecture", label: "Architecture", icon: Layers },
+  { href: "/hyperparameters", label: "Hyperparams", icon: Sliders },
+  { href: "/docs", label: "Docs", icon: BookOpen },
+  { href: "/info", label: "Project Info", icon: Info },
 ];
 
 export default function Navbar() {
@@ -31,96 +33,114 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-3 z-50 w-full px-4 sm:px-6">
-      <div className="mx-auto max-w-5xl">
-        <div className="flex h-14 items-center justify-between rounded-full border border-slate-200/90 bg-white/95 px-5 shadow-[0_4px_24px_rgba(0,0,0,0.06)] backdrop-blur-md transition-all">
-          {/* Brand / Logo (matching the [V] icon box + text from the screenshot) */}
-          <Link href="/" className="flex items-center gap-2.5 transition-opacity hover:opacity-90">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-300 bg-slate-900 text-white font-mono text-xs font-bold shadow-2xs">
-              <span className="tracking-tighter">P</span>
+    <>
+      {/* DESKTOP LEFT CLAY SIDEBAR (Matching Clayhub Reference) */}
+      <aside className="hidden lg:flex lg:w-64 lg:shrink-0 flex-col justify-between clay-sidebar p-5 sticky top-6 h-[calc(100vh-3rem)]">
+        <div className="space-y-6">
+          {/* Brand Logo */}
+          <Link href="/" className="flex items-center gap-3 px-1 group">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#8beeb7] to-[#4fd18b] text-[#064e3b] font-extrabold text-lg shadow-[0_6px_14px_rgba(16,185,129,0.28),inset_0_3px_6px_rgba(255,255,255,0.75)] transition-transform group-hover:scale-105">
+              P
             </div>
-            <span className="font-bold tracking-tight text-slate-900 text-base">
-              PongRL<span className="text-slate-400 font-normal ml-0.5">Pro</span>
-            </span>
+            <div>
+              <span className="font-extrabold tracking-tight text-[#1e1b4b] text-xl block leading-none">
+                PongRL
+              </span>
+              <span className="text-[11px] font-semibold text-indigo-900/55 tracking-wide">
+                Pro Research Lab
+              </span>
+            </div>
           </Link>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-1.5 lg:gap-2">
+          {/* Navigation Stack */}
+          <nav className="flex flex-col gap-2.5">
             {NAV_ITEMS.map((item) => {
               const isActive = pathname === item.href;
+              const Icon = item.icon;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-3 py-1.5 text-xs font-medium transition-all rounded-full ${
+                  className={`flex items-center gap-3 px-4 py-3 text-sm font-semibold ${
                     isActive
-                      ? "text-slate-950 font-semibold bg-slate-100"
-                      : "text-slate-600 hover:text-slate-950 hover:bg-slate-50"
+                      ? "clay-nav-active text-white"
+                      : "clay-nav-item text-[#1e1b4b]"
                   }`}
                 >
-                  {item.label}
+                  <Icon
+                    className={`h-4 w-4 shrink-0 ${
+                      isActive ? "text-white" : "text-indigo-700/80"
+                    }`}
+                  />
+                  <span>{item.label}</span>
                 </Link>
               );
             })}
           </nav>
-
-          {/* Right Action Button (matching the black pill 'Open Workspace' from screenshot) */}
-          <div className="flex items-center gap-2">
-            <Link
-              href="/gameplay"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-slate-950 px-4 py-1.5 text-xs font-semibold text-white transition-all hover:bg-slate-800 shadow-2xs hover:shadow-xs active:scale-[0.98]"
-            >
-              <span>Play Agent</span>
-              <ArrowRight className="h-3.5 w-3.5 text-slate-300" />
-            </Link>
-
-            {/* Mobile Hamburger */}
-            <button
-              onClick={() => setMobileOpen(!mobileOpen)}
-              className="md:hidden flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 text-slate-700 hover:bg-slate-50"
-              aria-label="Toggle menu"
-            >
-              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-            </button>
-          </div>
         </div>
 
-        {/* Mobile Dropdown */}
-        {mobileOpen && (
-          <div className="mt-2 md:hidden rounded-2xl border border-slate-200/90 bg-white/98 p-3 shadow-xl backdrop-blur-md animate-in slide-in-from-top-2">
-            <div className="flex flex-col gap-1">
-              {NAV_ITEMS.map((item) => {
-                const isActive = pathname === item.href;
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
-                      isActive
-                        ? "bg-slate-100 text-slate-950 font-semibold"
-                        : "text-slate-600 hover:bg-slate-50 hover:text-slate-950"
-                    }`}
-                  >
-                    <span>{item.label}</span>
-                    {isActive && <span className="h-1.5 w-1.5 rounded-full bg-slate-900" />}
-                  </Link>
-                );
-              })}
-              <div className="pt-2 border-t border-slate-100 mt-1">
-                <Link
-                  href="/gameplay"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-center gap-2 rounded-xl bg-slate-950 py-2.5 text-sm font-semibold text-white shadow-2xs"
-                >
-                  <span>Play Live Agent</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
+        {/* Bottom Environment Pill (Matching Acme Corp footer badge) */}
+        <div className="pt-4 mt-4 border-t border-white/60">
+          <div className="clay-nav-item px-3.5 py-2.5 flex items-center gap-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#ffb299] to-[#ff7d5e] text-white shadow-[0_4px_10px_rgba(255,125,94,0.3),inset_0_2px_4px_rgba(255,255,255,0.6)]">
+              <Cpu className="h-4 w-4" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-xs font-bold text-[#1e1b4b] truncate">ALE/Pong-v5</p>
+              <p className="text-[10px] font-semibold text-emerald-700 flex items-center gap-1">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                PyTorch Ready
+              </p>
             </div>
           </div>
+        </div>
+      </aside>
+
+      {/* MOBILE / TABLET TOP CLAY HEADER */}
+      <header className="lg:hidden sticky top-3 z-50 mb-4">
+        <div className="clay-sidebar px-4 py-3 flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-2.5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#8beeb7] to-[#4fd18b] text-[#064e3b] font-extrabold text-sm shadow-[0_4px_10px_rgba(16,185,129,0.28),inset_0_2px_4px_rgba(255,255,255,0.75)]">
+              P
+            </div>
+            <span className="font-extrabold tracking-tight text-[#1e1b4b] text-lg">
+              PongRL Pro
+            </span>
+          </Link>
+
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="clay-btn-white h-9 w-9 flex items-center justify-center rounded-xl text-[#1e1b4b]"
+            aria-label="Toggle menu"
+          >
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
+        </div>
+
+        {mobileOpen && (
+          <div className="mt-2 clay-sidebar p-3 grid grid-cols-2 gap-2 animate-in slide-in-from-top-2">
+            {NAV_ITEMS.map((item) => {
+              const isActive = pathname === item.href;
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`flex items-center gap-2 px-3 py-2.5 text-xs font-semibold ${
+                    isActive
+                      ? "clay-nav-active text-white"
+                      : "clay-nav-item text-[#1e1b4b]"
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5 shrink-0" />
+                  <span>{item.label}</span>
+                </Link>
+              );
+            })}
+          </div>
         )}
-      </div>
-    </header>
+      </header>
+    </>
   );
 }

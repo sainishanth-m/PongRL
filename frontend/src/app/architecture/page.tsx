@@ -25,21 +25,21 @@ export default function ArchitecturePage() {
   return (
     <div className="space-y-10 max-w-6xl mx-auto">
       {/* Header */}
-      <div className="border-b border-slate-200 pb-6">
-        <div className="inline-flex items-center gap-2 px-3 py-1 bg-slate-100 text-slate-700 rounded-full text-xs font-semibold mb-3">
-          <Layers className="w-3.5 h-3.5 text-blue-600" />
+      <div className="pb-2">
+        <div className="clay-pill-lavender inline-flex items-center gap-2 px-3 py-1 text-xs font-bold mb-3">
+          <Layers className="w-3.5 h-3.5 text-indigo-700" />
           <span>Deep Neural Network Topologies</span>
         </div>
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+        <h1 className="text-3xl font-extrabold tracking-tight text-[#1e1b4b]">
           Model Architecture & Pipeline
         </h1>
-        <p className="text-slate-500 mt-2 text-base max-w-3xl">
+        <p className="text-[#1e1b4b]/65 mt-2 text-sm sm:text-base max-w-3xl">
           Detailed architectural breakdown of the 5-stage computer vision preprocessing pipeline,
           Mnih et al. Nature CNN, Andrej Karpathy Policy MLP, and rigorous mathematical formulations.
         </p>
 
         {/* Tab Navigation */}
-        <div className="flex gap-2 mt-6 border-b border-slate-200">
+        <div className="flex flex-wrap gap-2.5 mt-6">
           {[
             { id: "pipeline", label: "10-Step RL Pipeline", icon: Activity },
             { id: "cnn", label: "Nature CNN (DQN / PPO)", icon: Cpu },
@@ -52,10 +52,10 @@ export default function ArchitecturePage() {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as typeof activeTab)}
-                className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 transition-all -mb-px ${
+                className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold transition-all ${
                   isActive
-                    ? "border-blue-600 text-blue-600"
-                    : "border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300"
+                    ? "clay-btn-coral text-white"
+                    : "clay-btn-white text-[#1e1b4b]"
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -69,11 +69,11 @@ export default function ArchitecturePage() {
       {/* TAB 1: 10-STEP PIPELINE */}
       {activeTab === "pipeline" && (
         <div className="space-y-8">
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs">
-            <h2 className="text-lg font-semibold text-slate-900 mb-2">
+          <div className="clay-lavender p-6">
+            <h2 className="text-lg font-extrabold text-[#1e1b4b] mb-2">
               End-to-End Reinforcement Learning Pipeline
             </h2>
-            <p className="text-sm text-slate-500 mb-6">
+            <p className="text-sm text-[#1e1b4b]/65 mb-6">
               How raw emulator memory transforms into discrete Atari controller signals in 16.6 milliseconds:
             </p>
 
@@ -81,14 +81,14 @@ export default function ArchitecturePage() {
               {WORKFLOW_STAGES.map((stage) => (
                 <div
                   key={stage.step}
-                  className="flex items-start gap-4 p-4 rounded-xl border border-slate-100 bg-slate-50/60 hover:bg-slate-50 transition-colors"
+                  className="flex items-start gap-4 p-4 rounded-2xl border border-white/80 bg-white/65 hover:bg-white/85 transition-colors"
                 >
-                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-blue-50 text-blue-600 border border-blue-200 flex items-center justify-center font-bold text-xs">
+                  <div className="flex-shrink-0 w-8 h-8 rounded-full clay-pill-coral flex items-center justify-center font-extrabold text-xs">
                     {stage.step}
                   </div>
                   <div>
-                    <h3 className="text-sm font-semibold text-slate-900">{stage.title}</h3>
-                    <p className="text-xs text-slate-600 mt-1 leading-relaxed">{stage.desc}</p>
+                    <h3 className="text-sm font-bold text-[#1e1b4b]">{stage.title}</h3>
+                    <p className="text-xs text-[#1e1b4b]/70 mt-1 leading-relaxed">{stage.desc}</p>
                   </div>
                 </div>
               ))}
@@ -97,44 +97,44 @@ export default function ArchitecturePage() {
 
           {/* Computer Vision Preprocessing Showcase */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
+            <div className="clay-peach p-5">
               <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 1</span>
-                <span className="text-xs px-2 py-0.5 bg-slate-100 rounded text-slate-600 font-mono">210×160 RGB</span>
+                <span className="text-xs font-bold uppercase tracking-wider text-[#9a3412]">Step 1</span>
+                <span className="text-xs px-2.5 py-0.5 bg-white/75 rounded-full text-[#1e1b4b] font-mono font-bold">210×160 RGB</span>
               </div>
-              <h3 className="text-sm font-semibold text-slate-900">Raw Atari Frame</h3>
-              <p className="text-xs text-slate-500 mt-1 mb-4">
+              <h3 className="text-sm font-bold text-[#1e1b4b]">Raw Atari Frame</h3>
+              <p className="text-xs text-[#1e1b4b]/70 mt-1 mb-4">
                 Full Stella emulator render with 100,800 scalar values, including margins and scoreboard.
               </p>
-              <div className="h-32 bg-slate-900 rounded-lg flex items-center justify-center text-slate-500 text-xs font-mono border border-slate-800">
+              <div className="h-32 bg-slate-900 rounded-2xl flex items-center justify-center text-slate-400 text-xs font-mono border-2 border-white/60">
                 [ Raw Atari 2600 Frame ]
               </div>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
+            <div className="clay-sky p-5">
               <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Step 2-4</span>
-                <span className="text-xs px-2 py-0.5 bg-blue-50 text-blue-700 rounded text-blue-600 font-mono">80×80 Bin</span>
+                <span className="text-xs font-bold uppercase tracking-wider text-blue-900">Step 2-4</span>
+                <span className="text-xs px-2.5 py-0.5 bg-white/75 rounded-full text-blue-900 font-mono font-bold">80×80 Bin</span>
               </div>
-              <h3 className="text-sm font-semibold text-slate-900">Arena Crop & Binarize</h3>
-              <p className="text-xs text-slate-500 mt-1 mb-4">
+              <h3 className="text-sm font-bold text-[#1e1b4b]">Arena Crop & Binarize</h3>
+              <p className="text-xs text-[#1e1b4b]/70 mt-1 mb-4">
                 Scoreboard cropped, downscaled 2:1, background masked, paddles thresholded to {`{0, 1}`}.
               </p>
-              <div className="h-32 bg-slate-950 rounded-lg flex items-center justify-center text-slate-400 text-xs font-mono border border-slate-800">
+              <div className="h-32 bg-slate-950 rounded-2xl flex items-center justify-center text-slate-400 text-xs font-mono border-2 border-white/60">
                 [ 80×80 Cropped Matrix ]
               </div>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
+            <div className="clay-mint p-5">
               <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-semibold uppercase tracking-wider text-blue-600 font-bold">Step 5 (Velocity)</span>
-                <span className="text-xs px-2 py-0.5 bg-emerald-50 text-emerald-700 rounded font-mono">Δst Vector</span>
+                <span className="text-xs font-bold uppercase tracking-wider text-emerald-900">Step 5 (Velocity)</span>
+                <span className="text-xs px-2.5 py-0.5 bg-white/75 rounded-full text-emerald-900 font-mono font-bold">Δst Vector</span>
               </div>
-              <h3 className="text-sm font-semibold text-slate-900">Frame Differencing</h3>
-              <p className="text-xs text-slate-500 mt-1 mb-4">
+              <h3 className="text-sm font-bold text-[#1e1b4b]">Frame Differencing</h3>
+              <p className="text-xs text-[#1e1b4b]/70 mt-1 mb-4">
                 Δst = st - st-1 explicitly yields motion vectors (+1 ball current, -1 ball previous).
               </p>
-              <div className="h-32 bg-slate-900 rounded-lg flex items-center justify-center text-emerald-400 text-xs font-mono border border-slate-800">
+              <div className="h-32 bg-slate-900 rounded-2xl flex items-center justify-center text-emerald-400 text-xs font-mono border-2 border-white/60">
                 [ Δst Temporal Vector ]
               </div>
             </div>
@@ -145,26 +145,26 @@ export default function ArchitecturePage() {
       {/* TAB 2: NATURE CNN */}
       {activeTab === "cnn" && (
         <div className="space-y-6">
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs">
+          <div className="clay-sky p-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
               <div>
-                <h2 className="text-lg font-semibold text-slate-900">
+                <h2 className="text-lg font-extrabold text-[#1e1b4b]">
                   Nature CNN Architecture (Mnih et al., 2015)
                 </h2>
-                <p className="text-sm text-slate-500 mt-1">
+                <p className="text-sm text-[#1e1b4b]/65 mt-1">
                   Used by Deep Q-Networks (DQN) and Proximal Policy Optimization (PPO).
                 </p>
               </div>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-slate-100 rounded-lg text-xs font-mono font-medium text-slate-700">
+              <div className="clay-pill-lavender inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-mono font-bold">
                 <span>Total Parameters:</span>
-                <span className="font-bold text-blue-600">{totalCnnParams.toLocaleString()}</span>
+                <span className="font-extrabold text-indigo-800">{totalCnnParams.toLocaleString()}</span>
               </div>
             </div>
 
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto bg-white/65 rounded-2xl p-2 border border-white/80">
               <table className="w-full text-left text-sm border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase">
+                  <tr className="border-b border-blue-200/60 text-xs font-bold text-[#1e1b4b]/70 uppercase">
                     <th className="py-3 px-4">Layer</th>
                     <th className="py-3 px-4">Type</th>
                     <th className="py-3 px-4">Configuration</th>
@@ -172,14 +172,14 @@ export default function ArchitecturePage() {
                     <th className="py-3 px-4 text-right">Parameters</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 text-slate-700">
+                <tbody className="divide-y divide-blue-100/60 text-[#1e1b4b]">
                   {NATURE_CNN_LAYERS.map((layer, idx) => (
-                    <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
-                      <td className="py-3 px-4 font-semibold text-slate-900">{layer.layer}</td>
-                      <td className="py-3 px-4">{layer.type}</td>
-                      <td className="py-3 px-4 font-mono text-xs text-slate-600">{layer.config}</td>
-                      <td className="py-3 px-4 font-mono text-xs text-blue-600 font-semibold">{layer.outputShape}</td>
-                      <td className="py-3 px-4 text-right font-mono text-xs text-slate-500">
+                    <tr key={idx} className="hover:bg-white/60 transition-colors">
+                      <td className="py-3 px-4 font-bold text-[#1e1b4b]">{layer.layer}</td>
+                      <td className="py-3 px-4 text-xs font-medium">{layer.type}</td>
+                      <td className="py-3 px-4 font-mono text-xs text-[#1e1b4b]/70">{layer.config}</td>
+                      <td className="py-3 px-4 font-mono text-xs text-blue-700 font-bold">{layer.outputShape}</td>
+                      <td className="py-3 px-4 text-right font-mono text-xs text-[#1e1b4b]/65">
                         {layer.parameters > 0 ? layer.parameters.toLocaleString() : "—"}
                       </td>
                     </tr>
@@ -191,21 +191,21 @@ export default function ArchitecturePage() {
 
           {/* CNN Highlights */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-5 rounded-2xl border border-slate-200 bg-white shadow-xs">
-              <h4 className="text-sm font-semibold text-slate-900">Spatio-Temporal Stacking</h4>
-              <p className="text-xs text-slate-500 mt-2 leading-relaxed">
+            <div className="clay-lavender p-5">
+              <h4 className="text-sm font-bold text-[#1e1b4b]">Spatio-Temporal Stacking</h4>
+              <p className="text-xs text-[#1e1b4b]/70 mt-2 leading-relaxed">
                 Stacks 4 consecutive frames (4 × 84 × 84) to eliminate partial observability, giving the convolutional filters complete trajectory information.
               </p>
             </div>
-            <div className="p-5 rounded-2xl border border-slate-200 bg-white shadow-xs">
-              <h4 className="text-sm font-semibold text-slate-900">Hierarchical Feature Maps</h4>
-              <p className="text-xs text-slate-500 mt-2 leading-relaxed">
+            <div className="clay-mint p-5">
+              <h4 className="text-sm font-bold text-[#1e1b4b]">Hierarchical Feature Maps</h4>
+              <p className="text-xs text-[#1e1b4b]/70 mt-2 leading-relaxed">
                 Conv1 extracts spatial edge orientations; Conv2 captures paddle contours; Conv3 models complex ball-paddle collision geometry.
               </p>
             </div>
-            <div className="p-5 rounded-2xl border border-slate-200 bg-white shadow-xs">
-              <h4 className="text-sm font-semibold text-slate-900">Dual Head Adaptability</h4>
-              <p className="text-xs text-slate-500 mt-2 leading-relaxed">
+            <div className="clay-peach p-5">
+              <h4 className="text-sm font-bold text-[#1e1b4b]">Dual Head Adaptability</h4>
+              <p className="text-xs text-[#1e1b4b]/70 mt-2 leading-relaxed">
                 In DQN, outputs 6 discrete Q-values Q(s, a). In PPO, branches into an Actor policy head π(a|s) and a Critic state-value head V(s).
               </p>
             </div>
@@ -216,26 +216,26 @@ export default function ArchitecturePage() {
       {/* TAB 3: KARPATHY MLP */}
       {activeTab === "mlp" && (
         <div className="space-y-6">
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs">
+          <div className="clay-mint p-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
               <div>
-                <h2 className="text-lg font-semibold text-slate-900">
+                <h2 className="text-lg font-extrabold text-[#1e1b4b]">
                   Karpathy Policy Network (REINFORCE Baseline)
                 </h2>
-                <p className="text-sm text-slate-500 mt-1">
+                <p className="text-sm text-[#1e1b4b]/65 mt-1">
                   High-speed 2-layer Multi-Layer Perceptron operating on flattened 80×80 difference frames.
                 </p>
               </div>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-slate-100 rounded-lg text-xs font-mono font-medium text-slate-700">
+              <div className="clay-pill-mint inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-mono font-bold">
                 <span>Total Parameters:</span>
-                <span className="font-bold text-emerald-600">{totalMlpParams.toLocaleString()}</span>
+                <span className="font-extrabold text-emerald-900">{totalMlpParams.toLocaleString()}</span>
               </div>
             </div>
 
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto bg-white/65 rounded-2xl p-2 border border-white/80">
               <table className="w-full text-left text-sm border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase">
+                  <tr className="border-b border-emerald-200/60 text-xs font-bold text-[#1e1b4b]/70 uppercase">
                     <th className="py-3 px-4">Layer</th>
                     <th className="py-3 px-4">Type</th>
                     <th className="py-3 px-4">Configuration</th>
@@ -243,14 +243,14 @@ export default function ArchitecturePage() {
                     <th className="py-3 px-4 text-right">Parameters</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 text-slate-700">
+                <tbody className="divide-y divide-emerald-100/60 text-[#1e1b4b]">
                   {KARPATHY_MLP_LAYERS.map((layer, idx) => (
-                    <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
-                      <td className="py-3 px-4 font-semibold text-slate-900">{layer.layer}</td>
-                      <td className="py-3 px-4">{layer.type}</td>
-                      <td className="py-3 px-4 font-mono text-xs text-slate-600">{layer.config}</td>
-                      <td className="py-3 px-4 font-mono text-xs text-emerald-600 font-semibold">{layer.outputShape}</td>
-                      <td className="py-3 px-4 text-right font-mono text-xs text-slate-500">
+                    <tr key={idx} className="hover:bg-white/60 transition-colors">
+                      <td className="py-3 px-4 font-bold text-[#1e1b4b]">{layer.layer}</td>
+                      <td className="py-3 px-4 text-xs font-medium">{layer.type}</td>
+                      <td className="py-3 px-4 font-mono text-xs text-[#1e1b4b]/70">{layer.config}</td>
+                      <td className="py-3 px-4 font-mono text-xs text-emerald-700 font-bold">{layer.outputShape}</td>
+                      <td className="py-3 px-4 text-right font-mono text-xs text-[#1e1b4b]/65">
                         {layer.parameters > 0 ? layer.parameters.toLocaleString() : "—"}
                       </td>
                     </tr>
@@ -260,7 +260,7 @@ export default function ArchitecturePage() {
             </div>
           </div>
 
-          <div className="bg-slate-900 text-slate-200 rounded-2xl p-6 shadow-xs font-mono text-xs space-y-4">
+          <div className="bg-slate-900 text-slate-200 rounded-3xl p-6 shadow-md font-mono text-xs space-y-4">
             <div className="flex items-center justify-between text-slate-400 border-b border-slate-800 pb-2">
               <span className="font-bold text-slate-300">PyTorch Implementation Snippet (`src/model.py`)</span>
               <span>KarpathyPolicyNet</span>
@@ -285,64 +285,64 @@ export default function ArchitecturePage() {
       {activeTab === "math" && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Card 1: Policy Gradient */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4">
+          <div className="clay-lavender p-6 space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-blue-600">REINFORCE</span>
-              <span className="text-xs px-2 py-0.5 bg-slate-100 rounded text-slate-600 font-mono">Williams (1992)</span>
+              <span className="clay-pill-lavender px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wider">REINFORCE</span>
+              <span className="text-xs px-2.5 py-0.5 bg-white/75 rounded-full text-[#1e1b4b] font-mono font-semibold">Williams (1992)</span>
             </div>
-            <h3 className="text-base font-bold text-slate-900">Policy Gradient Theorem</h3>
-            <div className="p-4 bg-slate-50 rounded-xl font-mono text-sm text-center border border-slate-200 text-slate-800 overflow-x-auto">
+            <h3 className="text-base font-extrabold text-[#1e1b4b]">Policy Gradient Theorem</h3>
+            <div className="p-4 bg-white/65 rounded-2xl font-mono text-sm text-center border border-white/80 text-[#1e1b4b] overflow-x-auto">
               ∇_θ J(θ) = E [ ∑_t ∇_θ log π_θ(a_t | s_t) · G_t ]
             </div>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-xs text-[#1e1b4b]/75 leading-relaxed">
               Ascends the gradient of expected cumulative reward. Monte Carlo return G_t is discounted by γ = 0.99 and standardized:
             </p>
-            <div className="p-3 bg-slate-50 rounded-lg font-mono text-xs text-slate-700 text-center border border-slate-200">
+            <div className="p-3 bg-white/65 rounded-xl font-mono text-xs text-[#1e1b4b] text-center border border-white/80">
               A_t = (G_t - μ_G) / (σ_G + 1e-5)
             </div>
           </div>
 
           {/* Card 2: Deep Q-Learning */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4">
+          <div className="clay-mint p-6 space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">DQN</span>
-              <span className="text-xs px-2 py-0.5 bg-slate-100 rounded text-slate-600 font-mono">Mnih et al. (2015)</span>
+              <span className="clay-pill-mint px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wider">DQN</span>
+              <span className="text-xs px-2.5 py-0.5 bg-white/75 rounded-full text-[#1e1b4b] font-mono font-semibold">Mnih et al. (2015)</span>
             </div>
-            <h3 className="text-base font-bold text-slate-900">Bellman Mean Squared Error</h3>
-            <div className="p-4 bg-slate-50 rounded-xl font-mono text-sm text-center border border-slate-200 text-slate-800 overflow-x-auto">
+            <h3 className="text-base font-extrabold text-[#1e1b4b]">Bellman Mean Squared Error</h3>
+            <div className="p-4 bg-white/65 rounded-2xl font-mono text-sm text-center border border-white/80 text-[#1e1b4b] overflow-x-auto">
               L(θ) = E [ ( r + γ max_a' Q(s', a'; θ^-) - Q(s, a; θ) )² ]
             </div>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-xs text-[#1e1b4b]/75 leading-relaxed">
               Minimizes temporal difference error using quasi-static target network parameters θ^- updated every 1,000 steps to prevent divergence.
             </p>
           </div>
 
           {/* Card 3: PPO Clipped Surrogate */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4">
+          <div className="clay-sky p-6 space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-purple-600">PPO</span>
-              <span className="text-xs px-2 py-0.5 bg-slate-100 rounded text-slate-600 font-mono">Schulman et al. (2017)</span>
+              <span className="clay-pill-lavender px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wider">PPO</span>
+              <span className="text-xs px-2.5 py-0.5 bg-white/75 rounded-full text-[#1e1b4b] font-mono font-semibold">Schulman et al. (2017)</span>
             </div>
-            <h3 className="text-base font-bold text-slate-900">Clipped Surrogate Objective</h3>
-            <div className="p-4 bg-slate-50 rounded-xl font-mono text-sm text-center border border-slate-200 text-slate-800 overflow-x-auto">
+            <h3 className="text-base font-extrabold text-[#1e1b4b]">Clipped Surrogate Objective</h3>
+            <div className="p-4 bg-white/65 rounded-2xl font-mono text-sm text-center border border-white/80 text-[#1e1b4b] overflow-x-auto">
               L^CLIP(θ) = E [ min( r_t(θ) A_t, clip(r_t(θ), 1-ε, 1+ε) A_t ) ]
             </div>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-xs text-[#1e1b4b]/75 leading-relaxed">
               Where r_t(θ) = π_θ(a_t|s_t) / π_θold(a_t|s_t). Clipping bounds the probability ratio to [0.8, 1.2], preserving stability in stochastic policy spaces.
             </p>
           </div>
 
           {/* Card 4: Memory Optimization Math */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4">
+          <div className="clay-peach p-6 space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Systems Engineering</span>
-              <span className="text-xs px-2 py-0.5 bg-slate-100 rounded text-slate-600 font-mono">Buffer Quantization</span>
+              <span className="clay-pill-coral px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wider">Systems Engineering</span>
+              <span className="text-xs px-2.5 py-0.5 bg-white/75 rounded-full text-[#1e1b4b] font-mono font-semibold">Buffer Quantization</span>
             </div>
-            <h3 className="text-base font-bold text-slate-900">uint8 Memory Compression</h3>
-            <div className="p-4 bg-slate-50 rounded-xl font-mono text-sm text-center border border-slate-200 text-slate-800 overflow-x-auto">
+            <h3 className="text-base font-extrabold text-[#1e1b4b]">uint8 Memory Compression</h3>
+            <div className="p-4 bg-white/65 rounded-2xl font-mono text-sm text-center border border-white/80 text-[#1e1b4b] overflow-x-auto">
               ΔMemory = 1 - (1 byte / 16 bytes) = 93.75% Savings
             </div>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-xs text-[#1e1b4b]/75 leading-relaxed">
               Standard PyTorch float32 storage requires 22.5 GB for 100k transitions. By storing raw frames as 8-bit uint8 and lazily dividing by 255.0 on GPU batch transfer, memory is compressed to 1.41 GB.
             </p>
           </div>

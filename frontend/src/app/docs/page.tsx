@@ -184,21 +184,21 @@ export default function DocsPage() {
             PongRL Pro transforms raw 210×160 RGB Atari 2600 video frames into an autonomous, competitive game-playing agent using Deep Reinforcement Learning. Ask technical questions, inspect PyTorch architectures, and explore the mathematical foundations of visual policy acquisition.
           </p>
 
-          {/* Hero Action Buttons (matching screenshot: [Open workspace ->] [Upload documents ->]) */}
+          {/* Hero Action Buttons */}
           <div className="flex flex-wrap items-center gap-3 mt-6">
             <Link
               href="/gameplay"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-950 text-white text-xs font-semibold hover:bg-slate-800 transition-all shadow-xs active:scale-[0.98]"
+              className="clay-btn-coral inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold"
             >
               <span>Play live match</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
             <Link
               href="/architecture"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-slate-200 text-slate-800 text-xs font-semibold hover:bg-slate-50 transition-all shadow-2xs active:scale-[0.98]"
+              className="clay-btn-white inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold"
             >
               <span>Explore architecture</span>
-              <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
+              <ArrowRight className="w-3.5 h-3.5 text-indigo-500" />
             </Link>
           </div>
         </div>

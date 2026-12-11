@@ -8,6 +8,7 @@ interface MetricCardProps {
   changeType?: "positive" | "negative" | "neutral";
   subtitle?: string;
   icon?: LucideIcon;
+  variant?: "lavender" | "mint" | "peach" | "sky" | "white";
 }
 
 export default function MetricCard({
@@ -16,40 +17,49 @@ export default function MetricCard({
   change,
   changeType = "positive",
   subtitle,
-  icon: Icon
+  icon: Icon,
+  variant = "white",
 }: MetricCardProps) {
+  const cardVariantClass = {
+    lavender: "clay-lavender",
+    mint: "clay-mint",
+    peach: "clay-peach",
+    sky: "clay-sky",
+    white: "clay-white",
+  }[variant];
+
   const badgeClasses = {
-    positive: "bg-emerald-50 text-emerald-700 border-emerald-200/60",
-    negative: "bg-rose-50 text-rose-700 border-rose-200/60",
-    neutral: "bg-slate-100 text-slate-700 border-slate-200",
+    positive: "clay-pill-mint",
+    negative: "clay-pill-coral",
+    neutral: "clay-pill-lavender",
   }[changeType];
 
   return (
-    <div className="card-minimal p-5 flex flex-col justify-between transition-all">
-      <div className="flex items-center justify-between">
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+    <div className={`${cardVariantClass} p-5 flex flex-col justify-between`}>
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-xs font-semibold text-[#1e1b4b]/75">
           {label}
         </span>
         {Icon && (
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-50 border border-slate-100 text-slate-500">
-            <Icon className="h-4 w-4" />
+          <div className="flex h-7 w-7 items-center justify-center rounded-full bg-white/60 text-[#1e1b4b]/70 shadow-2xs">
+            <Icon className="h-3.5 w-3.5" />
           </div>
         )}
       </div>
 
-      <div className="mt-3 flex items-baseline gap-2.5">
-        <span className="text-3xl font-bold tracking-tight text-slate-900">
+      <div className="mt-2.5 flex flex-wrap items-center gap-2.5">
+        <span className="text-3xl font-extrabold tracking-tight text-[#1e1b4b]">
           {value}
         </span>
         {change && (
-          <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold ${badgeClasses}`}>
+          <span className={`inline-flex items-center px-2.5 py-0.5 text-[11px] font-bold ${badgeClasses}`}>
             {change}
           </span>
         )}
       </div>
 
       {subtitle && (
-        <p className="mt-2 text-xs text-slate-500 font-medium leading-relaxed">
+        <p className="mt-2.5 text-[11px] text-[#1e1b4b]/65 font-medium leading-relaxed">
           {subtitle}
         </p>
       )}
